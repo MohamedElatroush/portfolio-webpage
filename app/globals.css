@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
+  /* Light theme (default) */
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #F5F3EE;
+    --fg: #1a1a1a;
+    --fg-muted: #6b7280;
+    --accent: #2563eb;
+    --card-bg: #ffffff;
+    --border: #e5e7eb;
+    --stats-bg: #1a1a1a;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Dark theme — html-level specificity beats :root */
+  html[data-theme="dark"] {
+    --bg: #111111;
+    --fg: #f0ede8;
+    --fg-muted: #8b8f99;
+    --accent: #3b82f6;
+    --card-bg: #1a1a1a;
+    --border: #2a2a2a;
+    --stats-bg: #000000;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
 }
